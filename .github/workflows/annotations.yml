@@ -8,8 +8,9 @@ jobs:
   annotate:
     runs-on: ubuntu-latest
     steps:
+      - run: sleep 60
       # probe-a reports only without the label, probe-b only in attempt 1.
-      - if: github.event.action != 'labeled'
+      - if: false
         run: echo "::warning file=probe-a.js,line=3,title=probe::Finding A in run $GITHUB_RUN_NUMBER attempt $GITHUB_RUN_ATTEMPT"
-      - if: github.event.action != 'labeled' && github.run_attempt == 1
+      - if: false && github.run_attempt == 1
         run: echo "::warning file=probe-b.js,line=3,title=probe::Finding B in run $GITHUB_RUN_NUMBER attempt $GITHUB_RUN_ATTEMPT"
