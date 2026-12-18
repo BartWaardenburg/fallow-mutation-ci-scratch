@@ -1,0 +1,17 @@
+name: annotations
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  annotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          # One annotation for each line that contains FINDING.
+          for f in probe-a.js probe-b.js; do
+            grep -n FINDING "$f" | cut -d: -f1 | while read -r line; do
+              echo "::warning file=$f,line=$line,title=probe::Finding in run $GITHUB_RUN_NUMBER"
+            done
+          done
+          true
